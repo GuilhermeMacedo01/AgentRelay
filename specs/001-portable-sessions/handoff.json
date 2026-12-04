@@ -1,0 +1,33 @@
+{
+  "objective": "Continuar AgentRelay, projeto SDD: instalador/menu de CLIs e migracao economica entre agentes quando terminar a cota.",
+  "constraints": [
+    "Python >=3.11 e biblioteca padrao; sem SDK de IA ou dependencia de API paga.",
+    "Nao importar tokens, senhas ou historico privado dos fornecedores.",
+    "Somente cotas explicitas disparam fallback; erros de login/modelo/rede interrompem.",
+    "Usuario escolhe a ordem e os modelos. Nao usar bypass de permissoes."
+  ],
+  "decisions": [
+    "CLIs: codex, agy, cursor (binario agent), qwen e copilot. Gemini CLI legado excluido.",
+    "Memoria: objetivo/restricoes/decisoes/progresso/arquivos/proximo passo, maximo 8000 caracteres.",
+    "Cada turno exige resposta e checkpoint JSON; nao envia transcript completo.",
+    "Leitura e padrao; --edit opt-in conforme permissoes nativas.",
+    "Instalacao npm oficial; scripts Cursor/Antigravity exigem revisao/confirmacao."
+  ],
+  "progress": [
+    "Spec Kit inicializado; constituicao/spec/plano/tarefas criados.",
+    "Menu, setup, login/modelos, adaptadores, persistencia atomica e lock por sessao implementados.",
+    "15 testes de continuidade, cotas, reativacao local, erros, permissao, timeout e subprocess passaram.",
+    "Uma chamada real autenticada ao Codex confirmou o transporte do checkpoint.",
+    "Sessao Copilot dedicada criada: ea4613fe-7aa8-4507-8ca1-ed6bc8cb12e5.",
+    "Diagnostico encontrou as 5 CLIs instaladas. Nao alterou logins/modelos.",
+    "Qwen apresentou modelo desativado em verificacao anterior; precisa selecao nativa, nao fallback."
+  ],
+  "files": [
+    "agentrelay/core.py: memoria, logs, checkpoint, lock e failover",
+    "agentrelay/providers.py: instalacao, login, modelos e adaptadores",
+    "agentrelay/cli.py: menu e interface de comandos",
+    "tests/test_relay.py: validacao sem creditos",
+    "README.md e specs/001-portable-sessions/: uso e contrato SDD"
+  ],
+  "next_step": "Escolher ordem/modelos no menu e validar uma tarefa real curta; expandir adaptadores somente quando erros observados justificarem."
+}
