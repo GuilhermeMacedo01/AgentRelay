@@ -5,11 +5,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from agentrelay.core import (
+from AgentRelay.agentrelay.core import (
     RelayError, Result, Store, execute, handoff, quota_error, relay,
 )
-from agentrelay.providers import command, install
-from agentrelay.cli import retry_quotas
+from AgentRelay.agentrelay.providers import command, install
+from AgentRelay.agentrelay.cli import retry_quotas
 
 
 class RelayTests(unittest.TestCase):

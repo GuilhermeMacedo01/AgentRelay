@@ -3,9 +3,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from agentrelay import live as live_mod
-from agentrelay.core import RelayError, Store
-from agentrelay.live import QuotaWatcher, live_handoff, next_provider
+from AgentRelay.agentrelay import live as live_mod
+from AgentRelay.agentrelay.core import RelayError, Store
+from AgentRelay.agentrelay.live import QuotaWatcher, live_handoff, next_provider
 
 
 class LiveTests(unittest.TestCase):
@@ -62,7 +62,7 @@ class LiveTests(unittest.TestCase):
         self.assertEqual(self.store.load(self.session)["checkpoint"]["objective"], "Objetivo X")
 
     def test_find_session_by_workspace_and_alias_block(self):
-        from agentrelay.cli import alias_block, find_session
+        from AgentRelay.agentrelay.cli import alias_block, find_session
         self.assertEqual(find_session(self.store, self.root), self.session)
         self.assertIsNone(find_session(self.store, self.root / "outra"))
         self.assertIn("alias copilot='agentrelay go --first copilot'", alias_block(["copilot"]))
